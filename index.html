@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>back-end - Kafka e RabbitMQ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="brand">Kafka e RabbitMQ</div>
+      <div class="subtitle">Nome: Kauê, Jorge, Murilo, Gustavo.L, Matheus.B, Gabriel, Thallis e Ane</div>
+    </div>
+    <nav>
+      <a href="#conceitos">Conceitos</a>
+      <a href="#cenario">Cenário</a>
+      <a href="#acoes">Ações</a>
+      <a href="#mapa-mental">Mapa Mental</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#referencias">Referências</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="card intro">
+        <h1>Parta numa aventura pelas filas e streams</h1>
+        <p>Explore os conceitos de <strong>RabbitMQ</strong> e <strong>Apache Kafka</strong> como se fossem rotas em um mapa de expedição: escolha a melhor trilha para garantir entrega confiável, alta escala e processamento em tempo real.</p>
+        <div style="margin-top:14px">
+          <a class="btn" href="#conceitos">Começar a jornada</a>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+          <div class="stat card" style="min-width:140px"><h3>Habilidades</h3><div>Mensageria, Microsserviços</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mapa Mental -->
+    <section id="mapa-mental" style="margin-top:28px">
+      <div class="section-title"><h2>Mapa Mental: RabbitMQ vs Kafka</h2></div>
+      <img src="img/img3.jpg" alt="Mapa mental RabbitMQ e Kafka" 
+     style="max-width:600px; width:90%; border-radius:12px; 
+            box-shadow:0 4px 20px rgba(0,0,0,0.4)">
+
+
+    <section id="conceitos" style="margin-top:28px">
+      <div class="section-title"><h2>Conceitos essenciais</h2></div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>RabbitMQ</h3>
+          <p>Um sistema de mensageria baseado em <strong>AMQP</strong>. Atua como intermediário entre produtores e consumidores.</p>
+          <ul>
+            <li>Comunicação assíncrona e desacoplada</li>
+            <li>Entrega confiável (acks, reenvios)</li>
+            <li>Filas com prioridade e roteamento flexível</li>
+            <li>Ótimo para integrações entre microserviços</li>
+          </ul>
+          <div class="code">Exemplo: fila de pagamentos em e-commerce.</div>
+        </div>
+
+        <div class="card">
+          <h3>Apache Kafka</h3>
+          <p>Plataforma de streaming orientada a logs, ideal para alto throughput e persistência.</p>
+          <ul>
+            <li>Processamento em tempo real de grandes volumes</li>
+            <li>Mensagens persistidas no disco (reprocessamento)</li>
+            <li>Escala para milhões de mensagens/segundo</li>
+            <li>Indicado para monitoramento e análise de dados</li>
+          </ul>
+          <div class="code">Exemplo: análise de transações financeiras em tempo real.</div>
+        </div>
+
+        <div class="card">
+          <h3>Quando usar cada um?</h3>
+          <p>Escolha conforme o objetivo:</p>
+          <ul>
+            <li><strong>RabbitMQ:</strong> aplicações que exigem confiabilidade e controle de prioridade.</li>
+            <li><strong>Kafka:</strong> grandes fluxos de dados contínuos e necessidade de reprocessamento.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="cenario" style="margin-top:24px">
+      <div class="section-title"><h2>Cenário: fintech MoneyFlow (A crise do pico)</h2></div>
+      <div class="card big">
+        <p>Problema: nos horários de pico, a plataforma não dá conta das transações — atrasos e falhas ocorrem. Mensagens VIP estão sendo processadas junto com mensagens de baixa prioridade.</p>
+        <h4>Soluções propostas</h4>
+        <ol>
+          <li><strong>Com Kafka:</strong> enviar todas as transações a um tópico; múltiplos consumidores processam em paralelo — ideal para análise em tempo real (detecção de fraude).</li>
+          <li><strong>Com RabbitMQ:</strong> criar filas separadas por prioridade (VIP, normal, baixíssima) e configurar consumidores para priorizar as filas VIP.</li>
+        </ol>
+        <h4>Proposta rápida para ação (short-term)</h4>
+        <p>Adicionar uma fila VIP no RabbitMQ e configurar consumidores dedicados; enviar alertas a gestores enquanto se implementa pipeline em Kafka para longo prazo.</p>
+      </div>
+    </section>
+
+    <section id="acoes" style="margin-top:24px">
+      <div class="section-title"><h2>Ações & Aprendizados</h2></div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Habilidades técnicas</h3>
+          <ul>
+            <li>Implementar mensageria e filas</li>
+            <li>Projetar microsserviços com frameworks back-end</li>
+            <li>Gerenciar prioridades em sistemas críticos</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Socioemocionais</h3>
+          <p>Trabalho em equipe e comunicação clara com gestores durante incidentes.</p>
+        </div>
+        <div class="card">
+          <h3>Recursos</h3>
+          <p>Vídeos explicativos, artigos e links úteis.</p>
+          <a class="btn" href="#referencias">Abrir referências</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" style="margin-top:28px">
+      <div class="section-title"><h2>Quiz da Jornada</h2></div>
+      <div class="card">
+        <p><strong>Pergunta 1:</strong> Qual tecnologia é mais indicada para processar milhões de mensagens por segundo em tempo real?</p>
+        <button class="quiz" data-correct="false">RabbitMQ</button>
+        <button class="quiz" data-correct="true">Kafka</button>
+      </div>
+      <div class="card">
+        <p><strong>Pergunta 2:</strong> Qual opção é melhor para filas de prioridade, como transações VIP?</p>
+        <button class="quiz" data-correct="true">RabbitMQ</button>
+        <button class="quiz" data-correct="false">Kafka</button>
+      </div>
+      <div class="card">
+        <p><strong>Pergunta 3:</strong> Qual sistema mantém mensagens no disco permitindo reprocessamento?</p>
+        <button class="quiz" data-correct="false">RabbitMQ</button>
+        <button class="quiz" data-correct="true">Kafka</button>
+      </div>
+      <div id="quiz-result" class="card" style="display:none; margin-top:10px;"></div>
+    </section>
+
+    <section id="referencias" style="margin-top:28px">
+      <div class="section-title"><h2>Referências & Materiais</h2></div>
+      <div class="card">
+        <ul>
+          <li><a href="https://www.youtube.com/watch?v=qOqXz5Qv_-8" target="_blank">Vídeo sobre Kafka — Código Fonte TV</a></li>
+          <li><a href="https://medium.com/@darioajr/entendendo-sistemas-de-mensageria-e-plataformas-de-processamento-de-stream-4e78616208bc" target="_blank">Artigo — D@RIO</a></li>
+          <li><a href="https://simplificandoredes.com/rabbitmq-1-o-que-sao-sistemas-de-mensageria/" target="_blank">RabbitMQ — Mascarenhas</a></li>
+          <li><a href="https://www.sensedia.com.br/post/o-que-e-mensageria-tudo-o-que-voce-precisa-saber" target="_blank">O que é mensageria — Sensedia</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div>Material convertido do PDF: <strong>[SIS]ANO2C2B3S18A2 — Aula 2</strong></div>
+      <div style="margin-top:6px;color:#6f869e">Beba jorgette com Moderação</div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
